@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quanta by LOKLOK | Quantum Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="wiki-tooltip"></div>
+<button id="fs-toggle" title="Enter Fullscreen">⛶</button>
+
+<header>
+    <div class="brand">
+        <span class="parent">LOKLOK Subsidiary</span>
+        <span class="name">QUANTA</span>
+    </div>
+    <div style="font-size: 0.8rem; color: var(--neon-gold); border: 1px solid var(--neon-gold); padding: 4px 12px; border-radius: 20px;">
+        Interactive Engine v2.3 (Math+Full)
+    </div>
+</header>
+
+<main>
+    <div id="guide-box">
+        <div class="guide-header">INITIALIZING...</div>
+        <div class="guide-body">Loading Quantum Wiki module...</div>
+    </div>
+
+    <div class="main-grid">
+        <div class="circuit-panel glass">
+            <div style="display:flex; justify-content:space-between;">
+                <h2>Quantum Circuit Composer</h2>
+                <button class="btn" onclick="resetCircuit()" style="height:fit-content; padding: 5px 15px; font-size:0.8rem;">Reset System</button>
+            </div>
+            
+            <div class="toolbar">
+                <div style="display:flex; gap:10px; align-items:center; color: var(--text-muted); font-size:0.9rem;">
+                    <span>Gates (Hover for Info):</span>
+                    <div class="gate-btn g-h" data-type="H">H</div>
+                    <div class="gate-btn g-x" data-type="X">X</div>
+                    <div class="gate-btn g-cx" data-type="CNOT">CX</div>
+                </div>
+                <div style="margin-left:auto; color: #666; font-size:0.8rem; display:flex; align-items:center;">
+                    <span style="display:inline-block; width:8px; height:8px; background:var(--neon-gold); border-radius:50%; margin-right:8px; box-shadow:0 0 5px var(--neon-gold);"></span>
+                    Engine Active
+                </div>
+            </div>
+
+            <div class="circuit-scroll" id="circuit-container">
+                </div>
+        </div>
+
+        <div class="vis-panel glass">
+            <h2>State Vector (Probability)</h2>
+            <div class="chart-container" id="prob-chart">
+                </div>
+            
+            <div style="margin-top: auto;">
+                <div id="measure-result" style="text-align:center; height: 30px; margin-bottom:10px; font-family:'Courier New'; color: var(--neon-gold);"></div>
+                <button class="btn btn-run" onclick="measure()">Measure System</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-panel glass" style="margin-top: 2rem;">
+        <h2>System Wave Function & Mathematical State</h2>
+        <p style="color:var(--text-muted); margin-bottom:1rem; font-size:0.9rem;">
+            This section renders the precise mathematical definition of the quantum system state $|\psi\rangle$. 
+            It updates in real-time as you modify the circuit.
+        </p>
+        
+        <div id="math-display" class="math-container">
+            </div>
+
+        <div class="math-table-container">
+            <table class="math-table" id="math-table">
+                <thead>
+                    <tr>
+                        <th>Basis State |x⟩</th>
+                        <th>Amplitude (Complex)</th>
+                        <th>Probability (|α|²)</th>
+                        <th>Phase Direction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="apps-section">
+        <h2>Real World Applications</h2>
+        <div class="apps-grid">
+            <div class="app-card glass">
+                <div class="app-icon">💊</div>
+                <div class="app-title">Drug Discovery</div>
+                <div class="app-desc">
+                    Molecules are quantum systems. Quanta simulates molecular interactions (like the entanglement shown above) to discover new medicines without expensive lab trials.
+                </div>
+            </div>
+            <div class="app-card glass">
+                <div class="app-icon">🔐</div>
+                <div class="app-title">Cybersecurity</div>
+                <div class="app-desc">
+                    Using Shor's Algorithm, quantum computers can break RSA encryption. Conversely, Quantum Key Distribution (QKD) uses entanglement to create unhackable communication channels.
+                </div>
+            </div>
+            <div class="app-card glass">
+                <div class="app-icon">🔋</div>
+                <div class="app-title">Material Science</div>
+                <div class="app-desc">
+                    Designing better batteries requires simulating electron behavior. The superposition states you see here allow computers to find optimal material structures exponentially faster.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="gate-modal" onclick="closeModal(event)">
+    <div class="modal-content glass">
+        <h3 style="color:var(--neon-gold); margin-top:0;">Select Operation</h3>
+        <div style="display:flex; gap:15px; justify-content:center; margin-bottom:20px;">
+            <button class="gate-btn g-h">H</button>
+            <button class="gate-btn g-x">X</button>
+            <button class="gate-btn g-cx">CX</button>
+        </div>
+        <button class="btn" style="background:#333; border:none;">Remove Gate</button>
+    </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
